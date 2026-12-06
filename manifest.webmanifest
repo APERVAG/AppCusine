@@ -1,0 +1,15 @@
+{
+  "name": "AppCusine â€” La Recette du Jour",
+  "short_name": "AppCusine",
+  "description": "Une recette Ã©quilibrÃ©e (cuisson â‰¤ 30 min) par jour, courses du lendemain, favoris et recherche par ingrÃ©dients.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6ef",
+  "theme_color": "#2f6b4f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
