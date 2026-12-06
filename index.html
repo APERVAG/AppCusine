@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6b4f">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>La Recette du Jour — plat équilibré en 30 min de cuisson</title>
+<style>
+  :root{
+    --fond:#faf6ef;
+    --carte:#ffffff;
+    --texte:#2d2a26;
+    --doux:#6f6a61;
+    --vert:#2f6b4f;
+    --vert-fond:#e7f1ea;
+    --orange:#c96f2e;
+    --orange-fond:#fbeadb;
+    --bord:#e8e0d2;
+    --ombre:0 2px 10px rgba(45,42,38,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--fond);
+    color:var(--texte);
+    line-height:1.55;
+  }
+  header{
+    background:linear-gradient(120deg,var(--vert),#3d8a68);
+    color:#fff;
+    padding:28px 20px 22px;
+    text-align:center;
+  }
+  header h1{font-size:1.7rem;letter-spacing:.5px}
+  header p{opacity:.92;margin-top:4px;font-size:.95rem}
+  #dateDuJour{font-weight:600;text-transform:capitalize}
+
+  .conteneur{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+
+  /* Bandeau semaine */
+  .semaine{
+    display:flex;align-items:center;gap:8px;
+    margin:18px 0 22px;
+  }
+  .fleche{
+    flex:0 0 auto;
+    border:1px solid var(--bord);background:var(--carte);color:var(--texte);
+    width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--ombre);
+  }
+  .fleche:hover{border-color:var(--vert);color:var(--vert)}
+  #bandeJours{display:flex;gap:8px;flex:1;overflow-x:auto;padding:4px 2px}
+  .jour{
+    flex:1 0 110px;min-width:110px;
+    background:var(--carte);border:1px solid var(--bord);border-radius:12px;
+    padding:8px 10px;cursor:pointer;text-align:center;box-shadow:var(--ombre);
+    transition:transform .12s;
+  }
+  .jour:hover{transform:translateY(-2px)}
+  .jour .j{
+    font-size:.75rem;color:var(--doux);text-transform:capitalize;font-weight:600;
+  }
+  .jour .n{font-size:1.25rem;font-weight:700;color:var(--texte)}
+  .jour .plat{
+    font-size:.68rem;color:var(--doux);margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .jour.actif{border:2px solid var(--vert);background:var(--vert-fond)}
+  .jour.actif .n{color:var(--vert)}
+  .jour .pastille{
+    display:inline-block;margin-top:4px;font-size:.62rem;background:var(--orange-fond);
+    color:var(--orange);border-radius:20px;padding:1px 8px;font-weight:600;
+  }
+
+  main{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+  @media (max-width:860px){main{grid-template-columns:1fr}}
+
+  .carte{
+    background:var(--carte);border:1px solid var(--bord);border-radius:16px;
+    padding:22px 24px;box-shadow:var(--ombre);margin-bottom:20px;
+  }
+  .carte h2{font-size:1.35rem;color:var(--vert);margin-bottom:4px}
+  .sous-titre{color:var(--doux);font-size:.9rem;margin-bottom:14px}
+
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+  .badge{
+    font-size:.78rem;font-weight:600;border-radius:20px;padding:4px 12px;
+    background:var(--vert-fond);color:var(--vert);border:1px solid #cfe0d5;
+  }
+  .badge.cuisson{background:var(--orange-fond);color:var(--orange);border-color:#f0d9bd}
+
+  h3{
+    font-size:1rem;color:var(--texte);margin:18px 0 8px;
+    border-bottom:2px solid var(--bord);padding-bottom:5px;
+  }
+  ul.ingredients{list-style:none;columns:2;column-gap:28px}
+  @media (max-width:560px){ul.ingredients{columns:1}}
+  ul.ingredients li{
+    padding:5px 0 5px 22px;position:relative;font-size:.93rem;break-inside:avoid;
+  }
+  ul.ingredients li::before{
+    content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;
+    border-radius:50%;background:var(--orange);
+  }
+  ul.ingredients li b{color:var(--vert)}
+  ol.etapes{padding-left:22px}
+  ol.etapes li{margin-bottom:9px;font-size:.95rem;padding-left:4px}
+  ol.etapes li::marker{font-weight:700;color:var(--orange)}
+
+  .astuce{
+    margin-top:16px;background:var(--vert-fond);border-left:4px solid var(--vert);
+    border-radius:0 10px 10px 0;padding:10px 14px;font-size:.88rem;color:var(--vert);
+  }
+
+  /* Liste de courses */
+  #courses .carte{border-top:5px solid var(--orange)}
+  .rayon{margin-bottom:14px}
+  .rayon h4{
+    font-size:.82rem;text-transform:uppercase;letter-spacing:.6px;color:var(--doux);
+    margin-bottom:6px;
+  }
+  .article{
+    display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;
+    font-size:.93rem;cursor:pointer;
+  }
+  .article:hover{background:var(--fond)}
+  .article input{width:16px;height:16px;accent-color:var(--vert);cursor:pointer;flex:0 0 auto}
+  #rayons .article.coche{color:var(--doux);text-decoration:line-through}
+  .jour-semaine{padding:14px 16px}
+  .js-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .js-head .j{font-weight:700;color:var(--vert);text-transform:capitalize}
+  .js-nom{font-size:1.05rem;font-weight:600;margin-top:2px}
+  .lbl-recette{display:block;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--doux)}
+  .selRecette{width:100%;margin-top:5px;padding:7px 8px;border:1px solid var(--bord);border-radius:8px;background:#fff;font-size:.9rem;color:var(--texte)}
+  #listeSemaine .carte{margin-bottom:10px}
+  #coursesSemaine .article span i{color:var(--doux);font-size:.85em}
+  .progression{
+    font-size:.82rem;font-weight:600;color:var(--vert);background:var(--vert-fond);
+    border-radius:20px;padding:3px 12px;display:inline-block;margin-bottom:12px;
+  }
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .bouton{
+    border:1px solid var(--bord);background:var(--carte);border-radius:10px;
+    padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--texte);
+  }
+  .bouton:hover{border-color:var(--vert);color:var(--vert)}
+  .bouton.primaire{background:var(--vert);border-color:var(--vert);color:#fff}
+  .bouton.primaire:hover{background:#275a41;color:#fff}
+  .lienDemain{
+    display:inline-block;margin-top:12px;font-size:.85rem;color:var(--orange);
+    font-weight:600;text-decoration:none;cursor:pointer;
+  }
+  .lienDemain:hover{text-decoration:underline}
+
+  footer{
+    text-align:center;color:var(--doux);font-size:.82rem;padding:18px 16px 30px;
+  }
+
+  @media print{
+    body{background:#fff}
+    header,.semaine,#recette,footer,.actions,.lienDemain{display:none !important}
+    .conteneur{padding:0}
+    #courses .carte{box-shadow:none;border:none}
+    .article input{accent-color:#000}
+  }
+
+  /* Onglets de navigation */
+  .onglets{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .onglet{
+    border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;
+    border-radius:20px;padding:7px 16px;font-size:.88rem;font-weight:600;cursor:pointer;
+  }
+  .onglet:hover{background:rgba(255,255,255,.28)}
+  .onglet.actif{background:#fff;color:var(--vert)}
+  .compteur{background:var(--orange);color:#fff;border-radius:12px;padding:0 7px;font-size:.75rem;margin-left:4px}
+  .cache{display:none !important}
+
+  /* Champs & formulaires */
+  .champ{
+    width:100%;padding:9px 12px;border:1px solid var(--bord);border-radius:10px;
+    font-size:.92rem;margin:6px 0 14px;background:#fff;color:var(--texte);
+  }
+  .champ:focus{outline:2px solid var(--vert);border-color:var(--vert)}
+  .form-edit label{display:block;font-size:.85rem;font-weight:600;color:var(--doux);margin-bottom:12px}
+  .form-edit textarea{
+    width:100%;padding:9px 12px;border:1px solid var(--bord);border-radius:10px;
+    font-family:inherit;font-size:.9rem;margin-top:5px;resize:vertical;background:#fff;color:var(--texte);
+  }
+  .ligne3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:560px){.ligne3{grid-template-columns:1fr}}
+  .ligne3 .champ{margin:5px 0 0}
+  .aide{font-size:.78rem;color:var(--doux);margin-bottom:10px}
+  .erreur{color:#b3261e;font-size:.85rem;font-weight:600;margin-top:8px}
+
+  /* Boutons spéciaux */
+  .bouton.danger{border-color:#e5b4b0;color:#b3261e}
+  .bouton.danger:hover{border-color:#b3261e;background:#fbeeed}
+  .bouton.etoile.actif{background:var(--orange-fond);border-color:var(--orange);color:var(--orange)}
+
+  /* Favoris */
+  .fav-item{
+    display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--bord);
+    border-radius:12px;margin-bottom:8px;background:#fff;
+  }
+  .fav-item input{width:17px;height:17px;accent-color:var(--vert);flex:0 0 auto}
+  .fav-corps{flex:1;cursor:pointer}
+  .fav-corps:hover b{color:var(--vert)}
+  .fav-date{display:block;font-size:.75rem;color:var(--doux)}
+  .vide{color:var(--doux);font-size:.92rem;padding:14px 4px}
+
+  /* Recherche par ingrédients */
+  .groupe-rayon{border:1px solid var(--bord);border-radius:12px;margin-bottom:10px;background:#fff}
+  .groupe-rayon summary{
+    cursor:pointer;padding:9px 14px;font-weight:700;font-size:.85rem;color:var(--vert);
+    list-style:none;user-select:none;
+  }
+  .groupe-rayon summary::before{content:"▸ ";color:var(--orange)}
+  .groupe-rayon[open] summary::before{content:"▾ "}
+  .groupe-rayon .corps{padding:4px 14px 12px;columns:2;column-gap:24px}
+  @media (max-width:640px){.groupe-rayon .corps{columns:1}}
+  .article{break-inside:avoid}
+
+  /* Carte "demain" sur l'écran principal */
+  .plat-demain{font-size:1.08rem;font-weight:700;color:var(--texte);margin:2px 0 8px}
+
+  /* Origine / thèmes / personnes */
+  .badge.tag{background:#f3efe4;border-color:#e3d9bd;color:#8a6d1f}
+  .lbl-pers{font-size:.85rem;font-weight:600;color:var(--doux);display:inline-flex;align-items:center;gap:6px}
+  .selPers{padding:7px 10px;border:1px solid var(--bord);border-radius:8px;background:#fff;font-size:.88rem;color:var(--texte);cursor:pointer}
+  .rand-groupe{
+    display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:7px 12px;border:1.5px dashed var(--orange);border-radius:12px;background:var(--orange-fond);
+  }
+
+  /* Résultats */
+  .resultat{
+    border:1px solid var(--bord);border-radius:12px;padding:12px 16px;margin-bottom:10px;
+    background:#fff;box-shadow:var(--ombre);
+  }
+  .resultat h3{font-size:1.02rem;color:var(--texte);border:none;margin:0 0 6px;padding:0}
+  .resultat h3 a{color:inherit;text-decoration:none;cursor:pointer}
+  .resultat h3 a:hover{color:var(--vert)}
+  .manque{font-size:.8rem;font-weight:600;border-radius:14px;padding:2px 10px;display:inline-block;margin:2px 6px 6px 0}
+  .manque.ok{background:var(--vert-fond);color:var(--vert)}
+  .manque.ko{background:#fbeeed;color:#b3261e}
+  .etiquettes{font-size:.78rem;color:var(--doux);margin-bottom:6px}
+  .resultat .actions{margin-top:6px}
+
+  /* Modale */
+  .modale{
+    position:fixed;inset:0;background:rgba(45,42,38,.5);z-index:50;
+    display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 14px;
+  }
+  .modale-contenu{max-width:760px;width:100%;position:relative}
+  .fermer{
+    position:absolute;top:12px;right:14px;border:none;background:var(--fond);
+    width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer;color:var(--doux);
+  }
+  .fermer:hover{color:var(--texte);background:var(--bord)}
+
+  @media print{
+    body{background:#fff}
+    header,.semaine,#vue-favoris,#vue-catalogue,#vue-recherche,#vue-semaine,#modale,footer,.actions,.lienDemain{display:none !important}
+    #vue-jour .cache{display:none !important}
+    .conteneur{padding:0}
+    #courses .carte{box-shadow:none;border:none}
+    .article input{accent-color:#000}
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>La Recette du Jour</h1>
+  <p id="dateDuJour"></p>
+  <p>Un plat équilibré, cuisson &le; 30 min — courses à prévoir la veille, favoris et recherche par ingrédients.</p>
+  <nav class="onglets">
+    <button class="onglet actif" data-vue="jour">Aujourd'hui</button>
+    <button class="onglet" data-vue="favoris">Favoris <span id="nbFav" class="compteur"></span></button>
+    <button class="onglet" data-vue="catalogue">Catalogue</button>
+    <button class="onglet" data-vue="recherche">Trouver une recette</button>
+    <button class="onglet" data-vue="semaine">Semaine</button>
+  </nav>
+</header>
+
+<div class="conteneur">
+
+  <section id="vue-jour">
+    <nav class="semaine" aria-label="Choisir un jour">
+      <button class="fleche" id="avant" title="Jour précédent">&#8249;</button>
+      <div id="bandeJours"></div>
+      <button class="fleche" id="apres" title="Jour suivant">&#8250;</button>
+    </nav>
+    <main>
+      <section id="recette" class="carte" aria-live="polite"></section>
+      <aside id="courses"></aside>
+    </main>
+  </section>
+
+  <section id="vue-favoris" class="cache">
+    <div class="carte">
+      <h2>Mes recettes favorites</h2>
+      <p class="sous-titre">Coche une ou plusieurs recettes pour agir sur ta sélection.</p>
+      <div class="actions">
+        <button class="bouton" id="selTout">Tout sélectionner</button>
+        <button class="bouton" id="selRien">Tout désélectionner</button>
+        <button class="bouton danger" id="supprSel">Supprimer la sélection</button>
+      </div>
+      <div id="listeFavoris"></div>
+    </div>
+    <div class="carte">
+      <h2>Mes données — export / import</h2>
+      <p class="sous-titre">Pour héberger l'app en ligne ou la passer d'un appareil à l'autre : exporte tes favoris, recettes modifiées, courses cochées et ingrédients cochés dans un fichier JSON, puis importe-le ailleurs (elles resteront locales à chaque navigateur).</p>
+      <div class="actions">
+        <button class="bouton primaire" id="btnExport">⬇ Exporter mes données (JSON)</button>
+        <label class="bouton" for="fileImport" style="cursor:pointer">⬆ Importer un fichier JSON<input type="file" id="fileImport" accept="application/json,.json" hidden></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="vue-catalogue" class="cache">
+    <div class="carte">
+      <h2>Catalogue des recettes</h2>
+      <p class="sous-titre">Filtre par origine géographique et par thématique (chill, protéiné, végétarien, léger, réconfortant, express).</p>
+      <div class="actions">
+        <label class="lbl-pers">Origine&nbsp;: <select id="filtreOrigine" class="selPers"></select></label>
+        <label class="lbl-pers">Thème&nbsp;: <select id="filtreTag" class="selPers"></select></label>
+      </div>
+      <span class="progression" id="nbCatalogue"></span>
+      <div id="listeCatalogue"></div>
+    </div>
+  </section>
+
+  <section id="vue-recherche" class="cache">
+    <div class="carte">
+      <h2>Trouver une recette avec ce que j'ai</h2>
+      <p class="sous-titre">Coche les ingrédients dont tu disposes. Les basiques (huile, sel, poivre, eau) sont considérés comme toujours disponibles.</p>
+      <input type="search" id="filtreIng" class="champ" placeholder="Filtrer un ingrédient (ex. poulet, riz, courgette…)">
+      <div class="actions">
+        <button class="bouton" id="dispoTout">Tout cocher</button>
+        <button class="bouton" id="dispoRien">Tout décocher</button>
+        <label class="article"><input type="checkbox" id="stricte"><span><b>Uniquement les recettes réalisables</b> (aucun ingrédient manquant)</span></label>
+      </div>
+      <div id="dispo"></div>
+    </div>
+    <div class="carte">
+      <h2>Résultats <span id="nbResultats" class="progression"></span></h2>
+      <div id="resultats"></div>
+    </div>
+  </section>
+
+  <section id="vue-semaine" class="cache">
+    <div class="carte">
+      <h2>Préparer ma semaine</h2>
+      <p class="sous-titre">Les 7 prochains jours avec la recette prévue. Chaque jour peut être changé (🎲 respecte les filtres origine / thème ci-dessous). Les quantités exportées suivent le nombre de personnes choisi dans l'onglet « Aujourd'hui ».</p>
+      <div class="actions">
+        <span id="persSemaine"></span>
+        <div class="rand-groupe" id="randSemaine"></div>
+        <button class="bouton primaire" id="btnRandomSemaine">🎲 Tout tirer au hasard</button>
+        <button class="bouton" id="btnResetSemaine">↺ Réinitialiser la semaine</button>
+        <button class="bouton primaire" id="btnExportSemaine">📥 Exporter la liste de courses de la semaine (.txt)</button>
+      </div>
+      <div id="listeSemaine"></div>
+    </div>
+    <div class="carte">
+      <h2>Liste de courses de la semaine <span id="nbIngSemaine" class="progression"></span></h2>
+      <div id="coursesSemaine"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Recettes simples et équilibrées (protéines + légumes + féculents), cuisson &le; 30 minutes.<br>
+  Cuisine française, méditerranéenne, asiatique, créole et d'Europe de l'est — aucune recette américaine.
+</footer>
+
+<div id="modale" class="modale cache">
+  <div class="modale-contenu carte" id="modaleContenu"></div>
+</div>
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js");});}</script>
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
