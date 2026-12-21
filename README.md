@@ -17,4 +17,8 @@ Le fichier `app-standalone.html` s'ouvre directement dans n'importe quel navigat
 
 ## Contenu
 
-326 recettes (françaises, méditerranéennes, asiatiques, indiennes, créoles, maghrébines, mexicaines et d'Europe de l'est), toutes avec une cuisson ≤ 30 minutes.
+1171 recettes (françaises, méditerranéennes, asiatiques, indiennes, créoles, maghrébines, mexicaines et d'Europe de l'est), toutes avec une cuisson ≤ 30 minutes.
+
+Nouvelle catégorie **🥘 Airfryer** : toutes les recettes réalisables à l'airfryer Ninja 4 modes (Air Fry, Roast, Reheat, Dehydrate), avec pour chacune le mode, la température et la durée. Filtre « Catégorie » dans le catalogue.
+
+La **version de l'application** (v2.0.0) est affichée dans l'en-tête et le pied de page de l'app.

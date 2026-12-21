@@ -36,6 +36,8 @@
   header h1{font-size:1.7rem;letter-spacing:.5px}
   header p{opacity:.92;margin-top:4px;font-size:.95rem}
   #dateDuJour{font-weight:600;text-transform:capitalize}
+  .versionApp{font-size:.8rem;opacity:.9;margin-top:6px;font-weight:600;letter-spacing:.3px}
+  .badge.airfryer{background:#e8f0fb;color:#2b5ea7;border-color:#c9d9f2}
 
   .conteneur{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
 
@@ -277,6 +279,7 @@
   <h1>La Recette du Jour</h1>
   <p id="dateDuJour"></p>
   <p>Un plat équilibré, cuisson &le; 30 min — courses à prévoir la veille, favoris et recherche par ingrédients.</p>
+  <p id="appVersion" class="versionApp"></p>
   <nav class="onglets">
     <button class="onglet actif" data-vue="jour">Aujourd'hui</button>
     <button class="onglet" data-vue="favoris">Favoris <span id="nbFav" class="compteur"></span></button>
@@ -324,10 +327,11 @@
   <section id="vue-catalogue" class="cache">
     <div class="carte">
       <h2>Catalogue des recettes</h2>
-      <p class="sous-titre">Filtre par origine géographique et par thématique (chill, protéiné, végétarien, léger, réconfortant, express).</p>
+      <p class="sous-titre">Filtre par origine géographique, par catégorie (dont 🥘 Airfryer — Ninja 4 modes : Air Fry, Roast, Reheat, Dehydrate) et par thématique (chill, protéiné, végétarien, léger, réconfortant, express).</p>
       <div class="actions">
         <label class="lbl-pers">Origine&nbsp;: <select id="filtreOrigine" class="selPers"></select></label>
         <label class="lbl-pers">Thème&nbsp;: <select id="filtreTag" class="selPers"></select></label>
+        <label class="lbl-pers">Catégorie&nbsp;: <select id="filtreCat" class="selPers"></select></label>
       </div>
       <span class="progression" id="nbCatalogue"></span>
       <div id="listeCatalogue"></div>
@@ -375,7 +379,8 @@
 
 <footer>
   Recettes simples et équilibrées (protéines + légumes + féculents), cuisson &le; 30 minutes.<br>
-  Cuisine française, méditerranéenne, asiatique, créole et d'Europe de l'est — aucune recette américaine.
+  Cuisine française, méditerranéenne, asiatique, créole et d'Europe de l'est — aucune recette américaine.<br>
+  <span id="piedVersion" class="versionApp"></span>
 </footer>
 
 <div id="modale" class="modale cache">
@@ -385,6 +390,10 @@
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js");});}</script>
 <script src="data-1.js"></script>
 <script src="data-2.js"></script>
+<script src="data-3.js"></script>
+<script src="data-4.js"></script>
+<script src="data-5.js"></script>
+<script src="data-6.js"></script>
 <script src="app.js"></script>
 
 </body>

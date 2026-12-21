@@ -1,6 +1,7 @@
 {
   "name": "AppCusine â€” La Recette du Jour",
   "short_name": "AppCusine",
+  "version": "2.0.0",
   "description": "Une recette Ã©quilibrÃ©e (cuisson â‰¤ 30 min) par jour, courses du lendemain, favoris et recherche par ingrÃ©dients.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,6 +1,7 @@
 
 const RAYONS = {"legumes":"Fruits & légumes","viande":"Viande, poisson & œufs","cremerie":"Crèmerie & fromage","epicerie":"Épicerie","surgeles":"Surgelés","boulangerie":"Boulangerie"};
 const CATALOG = {"poulet-blanc":["blancs de poulet","viande","4","poulet"],"poulet-cuisse":["cuisses de poulet","viande","4","poulet"],"poulet-emince":["poulet émincé","viande","500 g","poulet"],"dinde":["escalopes de dinde","viande","4","dinde"],"boeuf-emince":["bœuf émincé","viande","400 g","bœuf"],"boeuf-hache":["bœuf haché","viande","400 g","bœuf haché"],"porc-cotes":["côtes de porc","viande","4","porc"],"porc-emince":["échine de porc émincée","viande","500 g","porc"],"saucisses":["saucisses de volaille","viande","4","saucisses"],"merguez":["merguez","viande","4","merguez"],"veau":["escalopes de veau","viande","4","veau"],"agneau":["côtelettes d'agneau","viande","8","agneau"],"magret":["magret de canard","viande","2","magret de canard"],"lardons":["lardons","viande","150 g","lardons"],"jambon":["tranches de jambon blanc","viande","4","jambon"],"saumon":["pavés de saumon","viande","4","saumon"],"saumon-fume":["saumon fumé","viande","4 tranches","saumon fumé"],"cabillaud":["filets de cabillaud","viande","4","cabillaud"],"lieu":["filets de lieu noir","viande","4","lieu noir"],"thon":["steaks de thon frais","viande","4","thon"],"crevettes":["crevettes décortiquées","viande","400 g","crevettes"],"moules":["moules","viande","1 kg","moules"],"saint-jacques":["noix de Saint-Jacques","viande","400 g","Saint-Jacques"],"oeufs":["œufs","viande","6","œufs"],"tofu":["tofu ferme","cremerie","400 g","tofu"],"riz":["riz basmati","epicerie","250 g","riz"],"riz-risotto":["riz à risotto","epicerie","300 g","riz à risotto"],"pates":["pâtes (penne ou fusilli)","epicerie","400 g","pâtes"],"pates-completes":["pâtes complètes","epicerie","400 g","pâtes complètes"],"spaghetti":["spaghetti","epicerie","400 g","spaghetti"],"nouilles":["nouilles chinoises","epicerie","250 g","nouilles"],"nouilles-riz":["nouilles de riz","epicerie","250 g","nouilles de riz"],"gnocchi":["gnocchi frais","epicerie","500 g","gnocchi"],"semoule":["semoule","epicerie","300 g","semoule"],"quinoa":["quinoa","epicerie","250 g","quinoa"],"boulgour":["boulgour","epicerie","250 g","boulgour"],"polenta":["polenta","epicerie","250 g","polenta"],"pommes-terre":["pommes de terre","legumes","1 kg","pommes de terre"],"patate-douce":["patates douces","legumes","800 g","patates douces"],"pain":["pain","boulangerie","1 baguette","pain"],"courgette":["courgettes","legumes","3","courgettes"],"aubergine":["aubergines","legumes","2","aubergines"],"poivron":["poivrons","legumes","2","poivrons"],"tomate":["tomates","legumes","4","tomates"],"tomate-cerise":["tomates cerises","legumes","500 g","tomates cerises"],"carotte":["carottes","legumes","3","carottes"],"brocoli":["brocoli","legumes","1","brocoli"],"chou-fleur":["chou-fleur","legumes","1","chou-fleur"],"epinard":["épinards frais","legumes","300 g","épinards"],"haricot-vert":["haricots verts","legumes","400 g","haricots verts"],"champignon":["champignons de Paris","legumes","300 g","champignons"],"oignon":["oignons","legumes","2","oignons"],"ail":["gousses d'ail","legumes","3","ail"],"echalote":["échalotes","legumes","2","échalotes"],"salade":["salade verte","legumes","1","salade"],"concombre":["concombre","legumes","1","concombre"],"fenouil":["fenouil","legumes","2","fenouil"],"asperge":["asperges vertes","legumes","1 botte","asperges"],"petits-pois":["petits pois surgelés","surgeles","300 g","petits pois"],"mais":["maïs en boîte","epicerie","1 boîte","maïs"],"celeri":["branches de céleri","legumes","2","céleri"],"potimarron":["potimarron","legumes","1/2","potimarron"],"poireau":["poireaux","legumes","2","poireaux"],"betterave":["betteraves cuites","epicerie","1 paquet","betteraves"],"avocat":["avocats","legumes","2","avocat"],"germes-soja":["germes de soja","legumes","150 g","germes de soja"],"aneth":["aneth frais","legumes","1 petite botte","aneth"],"persil":["persil plat","legumes","1 petite botte","persil"],"basilic":["basilic frais","legumes","1 petite botte","basilic"],"coriandre":["coriandre fraîche","legumes","1 petite botte","coriandre"],"ciboulette":["ciboulette","legumes","1 botte","ciboulette"],"gingembre":["gingembre frais","legumes","1 morceau","gingembre"],"thym":["thym frais","legumes","1 branche","thym"],"beurre":["beurre","cremerie","30 g","beurre"],"creme":["crème liquide","cremerie","20 cl","crème"],"lait":["lait","cremerie","25 cl","lait"],"mozzarella":["mozzarella","cremerie","2 boules","mozzarella"],"parmesan":["parmesan râpé","cremerie","50 g","parmesan"],"chevre":["fromage de chèvre frais","cremerie","1 bûche","chèvre"],"comte":["comté râpé","cremerie","100 g","comté"],"yaourt":["yaourt nature","cremerie","2","yaourt"],"huile":["huile d'olive","epicerie","",null,true],"sel":["sel","epicerie","",null,true],"poivre":["poivre","epicerie","",null,true],"eau":["eau","epicerie","",null,true],"soja":["sauce soja","epicerie","3 c. à soupe","sauce soja"],"sesame":["huile de sésame","epicerie","1 c. à café","huile de sésame"],"lait-coco":["lait de coco","epicerie","40 cl","lait de coco"],"tomate-concentree":["tomate concentrée","epicerie","1 c. à soupe","tomate concentrée"],"tomates-pellees":["tomates pelées en boîte","epicerie","1 boîte","tomates pelées"],"tomates-concassees":["tomates concassées en boîte","epicerie","1 boîte","tomates concassées"],"curry":["curry en poudre","epicerie","2 c. à soupe","curry"],"curcuma":["curcuma","epicerie","1 c. à café","curcuma"],"cumin":["cumin","epicerie","1 c. à café","cumin"],"paprika":["paprika fumé","epicerie","1 c. à café","paprika"],"piment":["piment doux","epicerie","1 c. à café","piment"],"herbes":["herbes de Provence","epicerie","2 c. à café","herbes de Provence"],"olives":["olives dénoyautées","epicerie","100 g","olives"],"capres":["câpres","epicerie","1 c. à soupe","câpres"],"moutarde":["moutarde","epicerie","2 c. à soupe","moutarde"],"vinaigre":["vinaigre","epicerie","1 c. à soupe","vinaigre"],"miel":["miel","epicerie","1 c. à soupe","miel"],"bouillon":["bouillon de légumes en cube","epicerie","1 cube","bouillon"],"chapelure":["chapelure","epicerie","4 c. à soupe","chapelure"],"cacahuetes":["cacahuètes non salées","epicerie","50 g","cacahuètes"],"sucre":["sucre roux","epicerie","1 c. à soupe","sucre roux"],"gingembre-poudre":["gingembre en poudre","epicerie","1 c. à café","gingembre en poudre"],"muscade":["muscade râpée","epicerie","1 pincée","muscade"],"origan":["origan séché","epicerie","1 c. à café","origan"],"lentilles":["lentilles corail","epicerie","300 g","lentilles corail"],"pois-chiches":["pois chiches en boîte","epicerie","2 boîtes","pois chiches"],"haricots-rouges":["haricots rouges en boîte","epicerie","2 boîtes","haricots rouges"],"thon-boite":["thon en boîte","epicerie","2 boîtes","thon"],"pate-feuilletee":["pâte feuilletée","surgeles","1 rouleau","pâte feuilletée"],"pate-brisee":["pâte brisée","surgeles","1 rouleau","pâte brisée"],"citron":["citron","legumes","2","citron"],"citron-vert":["citrons verts","legumes","2","citrons verts"],"chou":["chou vert","legumes","1/2","chou"],"colombo":["épice colombo","epicerie","2 c. à soupe","colombo"],"farine":["farine","epicerie","4 c. à soupe","farine"],"choucroute":["choucroute","epicerie","500 g","choucroute"],"sarrasin":["sarrasin (kasza)","epicerie","300 g","sarrasin"],"fromage-frire":["fromage à frire (type hermelín)","cremerie","4","fromage à frire"],"mayonnaise":["mayonnaise","epicerie","3 c. à soupe","mayonnaise"],"fromage-blanc":["fromage blanc (tvorog)","cremerie","400 g","fromage blanc"],"noix":["cerneaux de noix","epicerie","80 g","noix"],"cornichons":["cornichons","epicerie","6","cornichons"]};
+Object.assign(CATALOG, {"chorizo":["chorizo","viande","150 g","chorizo"],"andouille":["andouille","viande","2","andouille"],"saucisson":["saucisson sec en tranches","viande","8 tranches","saucisson"],"ailes-poulet":["ailes de poulet","viande","8","ailes de poulet"],"feta":["feta","cremerie","200 g","feta"],"halloumi":["halloumi","cremerie","250 g","halloumi"],"camembert":["camembert","cremerie","1","camembert"],"cheddar":["cheddar râpé","cremerie","100 g","cheddar"],"yaourt-grec":["yaourt grec","cremerie","2","yaourt grec"],"tempeh":["tempeh","cremerie","300 g","tempeh"],"seitan":["seitan","cremerie","300 g","seitan"],"tofu-soyeux":["tofu soyeux","cremerie","300 g","tofu soyeux"],"pak-choi":["pak-choï","legumes","2","pak-choï"],"edamame":["edamame (fèves de soja)","surgeles","300 g","edamame"],"shiitake":["shiitake frais","legumes","250 g","shiitake"],"kale":["chou kale","legumes","200 g","kale"],"panais":["panais","legumes","3","panais"],"rutabaga":["rutabaga","legumes","1/2","rutabaga"],"topinambour":["topinambour","legumes","400 g","topinambour"],"nouilles-udon":["nouilles udon","epicerie","400 g","udon"],"soba":["nouilles soba","epicerie","300 g","soba"],"vermicelles-riz":["vermicelles de riz","epicerie","200 g","vermicelles de riz"],"lasagnes":["lasagnes sèches","epicerie","250 g","lasagnes"],"tortillas":["tortillas de maïs","epicerie","8","tortillas"],"frites-surgeles":["frites surgelées","surgeles","500 g","frites surgelées"],"nuggets":["nuggets de poulet","surgeles","400 g","nuggets"],"nems":["nems au porc surgelés","surgeles","8","nems"],"pesto":["pesto","epicerie","3 c. à soupe","pesto"],"tapenade":["tapenade noire","epicerie","3 c. à soupe","tapenade"],"harissa":["harissa","epicerie","1 c. à café","harissa"],"ras-el-hanout":["ras el hanout","epicerie","1 c. à soupe","ras el hanout"],"pate-curry-rouge":["pâte de curry rouge","epicerie","2 c. à soupe","curry rouge"],"epices-tandoori":["épices tandoori","epicerie","2 c. à soupe","tandoori"],"garam-masala":["garam masala","epicerie","1 c. à café","garam masala"],"nuoc-mam":["nuoc-mam","epicerie","2 c. à soupe","nuoc-mam"],"sauce-huitre":["sauce d'huître","epicerie","1 c. à soupe","sauce huître"],"citronnelle":["bâton de citronnelle","legumes","1","citronnelle"],"mirin":["mirin","epicerie","2 c. à soupe","mirin"],"miso":["miso","epicerie","1 c. à soupe","miso"],"wasabi":["wasabi","epicerie","1 c. à café","wasabi"],"nori":["feuilles de nori","epicerie","4","nori"],"pignons":["pignons de pin","epicerie","30 g","pignons"],"salsa":["salsa en bocal","epicerie","1 pot","salsa"],"lentilles-vertes":["lentilles vertes sèches","epicerie","250 g","lentilles vertes"],"pomme":["pommes","legumes","4","pomme"]});
 
 ;
 
@@ -19,6 +20,9 @@ let dispo = lireDispo();
 let pers = parseInt(localStorage.getItem("pers-v1"), 10) || 4;
 let lastApercu = null;
 const TAGS = ["chill", "protéiné", "végétarien", "léger", "réconfortant", "express"];
+const APP_VERSION = "2.0.0";
+const CAT_LABELS = {"airfryer": "🥘 Airfryer (Ninja 4 modes)"};
+const AIRFRYER_MODES = {"air-fry":"Air Fry (friture à air)","roast":"Roast (rôtissage)","reheat":"Reheat (réchauffage)","dehydrate":"Dehydrate (déshydratation)"};
 
 /* ---------- quantités selon le nombre de personnes ---------- */
 function qteScalee(qte, base){
@@ -127,10 +131,17 @@ function devinerRayon(nom){
   return "epicerie";
 }
 /* ---------- rendu d'une carte recette ---------- */
+function htmlAirfryer(r){
+  if (!r.airfryer) return "";
+  const a = r.airfryer;
+  return '<span class="badge airfryer">🥘 Airfryer Ninja · ' + esc(AIRFRYER_MODES[a.mode] || a.mode) +
+    (a.temp ? " · " + a.temp + " °C" : "") + (a.duree ? " · " + a.duree + " min" : "") + "</span>";
+}
 function htmlBadges(r){
   return '<div class="badges">' +
     '<span class="badge">Préparation : ' + r.prep + ' min</span>' +
     '<span class="badge cuisson">Cuisson : ' + r.cuisson + ' min (≤ 30 min)</span>' +
+    htmlAirfryer(r) +
     '<span class="badge">Équilibré</span>' +
     '<span class="badge">' + (r.pers || 4) + ' pers.</span></div>';
 }
@@ -431,7 +442,7 @@ function rendreResultats(){
 /* ---------- export / import des données ---------- */
 function exporterDonnees(){
   const data = {
-    app: "recette-du-jour", version: 1, exporteLe: new Date().toISOString(),
+    app: "recette-du-jour", version: 1, appVersion: APP_VERSION, exporteLe: new Date().toISOString(),
     favoris: lireFavoris(),
     edits: lireEdits(),
     courses: {},
@@ -479,17 +490,20 @@ function importerDonnees(file){
 
 /* ---------- vue "Catalogue" (filtres origine / thème) ---------- */
 function rendreCatalogue(){
-  const fo = $("filtreOrigine"), ft = $("filtreTag");
+  const fo = $("filtreOrigine"), ft = $("filtreTag"), fc = $("filtreCat");
   if (!fo.dataset.rempli){
     const origines = Array.from(new Set(RECETTES.map(r => r.origine))).sort();
+    const cats = Array.from(new Set(RECETTES.map(r => r.categorie).filter(Boolean))).sort();
     fo.innerHTML = '<option value="">Toutes origines</option>' + origines.map(o => '<option value="' + esc(o) + '">' + esc(o) + "</option>").join("");
     ft.innerHTML = '<option value="">Tous les thèmes</option>' + TAGS.map(t => '<option value="' + esc(t) + '">' + esc(t) + "</option>").join("");
+    fc.innerHTML = '<option value="">Toutes catégories</option>' + cats.map(c => '<option value="' + esc(c) + '">' + esc(CAT_LABELS[c] || c) + "</option>").join("");
     fo.dataset.rempli = "1";
     fo.addEventListener("change", rendreCatalogue);
     ft.addEventListener("change", rendreCatalogue);
+    fc.addEventListener("change", rendreCatalogue);
   }
-  const o = fo.value, tg = ft.value;
-  const liste = RECETTES.filter(r => (!o || r.origine === o) && (!tg || (r.tags || []).indexOf(tg) >= 0));
+  const o = fo.value, tg = ft.value, c = fc.value;
+  const liste = RECETTES.filter(r => (!o || r.origine === o) && (!tg || (r.tags || []).indexOf(tg) >= 0) && (!c || r.categorie === c));
   $("nbCatalogue").textContent = liste.length + " recette(s) sur " + RECETTES.length;
   $("listeCatalogue").innerHTML = liste.map(r =>
     '<div class="resultat">' +
@@ -499,6 +513,7 @@ function rendreCatalogue(){
         (r.tags || []).map(t => '<span class="badge tag">' + esc(t) + "</span>").join("") +
         '<span class="badge cuisson">Cuisson : ' + r.cuisson + " min</span>" +
         '<span class="badge">Prépa : ' + r.prep + " min</span>" +
+        htmlAirfryer(r) +
       "</div>" +
       '<div class="actions">' +
         '<button class="bouton" data-apercu="' + r.rid + '">Voir la recette</button>' +
@@ -572,6 +587,7 @@ function rendreSemaine(){
         (r.origine ? '<span class="badge">' + esc(r.origine) + "</span>" : "") +
         (r.tags || []).map(t => '<span class="badge tag">' + esc(t) + "</span>").join("") +
         '<span class="badge cuisson">Cuisson : ' + r.cuisson + " min</span>" +
+        htmlAirfryer(r) +
       "</div></div>";
   }).join("");
   el.querySelectorAll("[data-voir]").forEach(b => b.addEventListener("click", () => {
@@ -679,6 +695,10 @@ $("btnResetSemaine").addEventListener("click", () => { localStorage.removeItem("
 $("btnExportSemaine").addEventListener("click", exporterSemaine);
 
 function rendreTout(){
+  const elV = $("appVersion");
+  if (elV) elV.textContent = "AppCusine v" + APP_VERSION + " — " + RECETTES.length + " recettes";
+  const elP = $("piedVersion");
+  if (elP) elP.textContent = "AppCusine v" + APP_VERSION;
   $("dateDuJour").textContent = "Aujourd'hui, " + formatDate(new Date()) + " — " + formatDate(dateSelectionnee);
   document.querySelectorAll(".onglet").forEach(b => b.classList.toggle("actif", b.dataset.vue === vue));
   $("vue-jour").classList.toggle("cache", vue !== "jour");
@@ -693,6 +713,5 @@ function rendreTout(){
   if (vue === "semaine") rendreSemaine();
 }
 
-majCompteur();
-rendreTout();
+if (typeof RECETTES !== "undefined" && RECETTES && RECETTES.length){ majCompteur(); rendreTout(); }
 

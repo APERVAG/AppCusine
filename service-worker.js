@@ -1,5 +1,5 @@
-const CACHE = 'appcusine-v1';
-const ASSETS = ['./', 'index.html', 'app-standalone.html', 'data-1.js', 'data-2.js', 'app.js', 'manifest.webmanifest', 'icon.svg'];
+const CACHE = 'appcusine-v2';
+const ASSETS = ['./', 'index.html', 'app-standalone.html', 'data-1.js', 'data-2.js', 'data-3.js', 'data-4.js', 'data-5.js', 'data-6.js', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
